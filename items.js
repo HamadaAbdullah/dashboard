@@ -1,5 +1,5 @@
-// كل عنصر سطر واحد. للإضافة: انسخ سطر وغيّر الكلام وحط الملف في files/.
-// type: apps | handouts | videos | posts | designs   date: yyyy-mm-dd   file: مسار داخل files/   url: رابط خارجي
+// كل عنصر سطر واحد. للإضافة: انسخ سطر وغيّر الكلام وحط الملف جنب المجلد المناسب في الريبو.
+// type: apps | handouts | videos | posts | designs   date: yyyy-mm-dd   file: المسار من جذر الريبو (مثل pdf/name.pdf)   url: رابط خارجي
 window.ITEMS = [
  {"type": "handouts", "date": "2026-12-07", "title": "كتاب الشرح (وحدة 3 و4)، 161 صفحة", "note": "كتب", "file": "pdf/book-shamel-units-3-4.pdf"},
  {"type": "handouts", "date": "2026-12-07", "title": "كتاب التدريبات والاختبارات مع المتخصص", "note": "كتب", "file": "pdf/book-tadreebat-ikhtibarat.pdf"},
@@ -8,7 +8,6 @@ window.ITEMS = [
  {"type": "designs", "date": "2026-12-07", "title": "غلاف المراجعة (وش وضهر)", "note": "أغلفة", "file": "pdf/cover-murajaa.pdf"},
  {"type": "designs", "date": "2026-12-07", "title": "غلاف التدريبات والاختبارات: الوش", "note": "أغلفة", "file": "pdf/cover-tadreebat-front.pdf"},
  {"type": "designs", "date": "2026-12-07", "title": "غلاف التدريبات والاختبارات: الضهر", "note": "أغلفة", "file": "pdf/cover-tadreebat-back.pdf"},
- {"type": "handouts", "date": "2026-12-07", "title": "جدول أجهزة المعامل", "note": "شغل المدرسة", "file": "docs/labs.xlsx"},
  {"type": "handouts", "date": "2026-12-06", "title": "ملف التحضير: الدرس 2", "note": "تحضير", "file": "docs/prep-lesson2.docx"},
  {"type": "handouts", "date": "2026-12-06", "title": "ملزمة الدرس 4-4: التحسين التكراري للمواقع", "note": "ملازم الدروس", "file": "pdf/mulzama-4-4.pdf"},
  {"type": "handouts", "date": "2026-12-06", "title": "ملزمة الدرس 4-3", "note": "ملازم الدروس", "file": "pdf/mulzama-4-3.pdf"},
@@ -20,7 +19,6 @@ window.ITEMS = [
  {"type": "handouts", "date": "2026-12-06", "title": "ملزمة التمارين مرتبة بالوحدات", "note": "اختبارات", "file": "pdf/exercises-structured.pdf"},
  {"type": "handouts", "date": "2026-12-06", "title": "ملزمة التدريبات: الوحدة الأولى", "note": "اختبارات", "file": "pdf/tadreebat-unit1.pdf"},
  {"type": "handouts", "date": "2026-12-06", "title": "بنك 500 سؤال (اختياري ومقالي)", "note": "اختبارات", "file": "pdf/500-questions.pdf"},
- {"type": "handouts", "date": "2026-12-06", "title": "الملزمة كاملة في ملف واحد، 582 صفحة", "note": "كتب", "file": "pdf/mulzama-shamel-full.pdf"},
  {"type": "videos", "date": "2026-12-06", "title": "الحوسبة الكمومية مقابل السحابية (النسخة المصححة)", "note": "ريل", "file": "video/quantum-vs-cloud.mp4"},
  {"type": "handouts", "date": "2026-12-06", "title": "15 اختبار مع الإجابات، 219 صفحة", "note": "اختبارات", "file": "pdf/exams-1-15-with-answers.pdf"},
  {"type": "videos", "date": "2026-12-05", "title": "نموذج الـ List بالستايل السينمائي", "note": "بايثون", "file": "video/python-list-cinematic.mp4"},

@@ -38,7 +38,7 @@ function draw(){document.querySelectorAll(".chip").forEach(c=>c.classList.toggle
 const q=$("q").value.trim();let L=ITEMS.filter(i=>(cur=="all"||i.type==cur)&&(!q||(i.title+(i.note||"")).includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
 const g={};L.forEach(i=>(g[wk(i.date)]=g[wk(i.date)]||[]).push(i));
 $("out").innerHTML=L.length?Object.entries(g).map(([w,a])=>`<h2>${w}<em>${a.length}</em></h2><div class="grid">${a.map(card).join("")}</div>`).join(""):'<div class="empty">مفيش نتايج</div>'}
-function card(i){const c=T[i.type][1],h=i.url||("files/"+i.file),open=i.type=="apps"?"فتح":(i.type=="videos"?"تشغيل":"فتح");
+function card(i){const c=T[i.type][1],h=i.url||i.file,open=i.type=="apps"?"فتح":(i.type=="videos"?"تشغيل":"فتح");
 return `<div class="card" style="--c:${c}"><div class="t">${i.title.replace(/(\d+-\d+)/g,'<bdi dir="ltr">$1</bdi>')}</div><div class="m">${T[i.type][0]} • ${i.date}${i.note?" • "+i.note:""}</div><div class="btns"><a class="btn" href="${h}" target="_blank">${open}</a>${i.file?`<a class="btn o" href="${h}" download>تحميل</a>`:`<button class="btn o" onclick="navigator.clipboard.writeText('${h}');this.textContent='اتنسخ'">نسخ الرابط</button>`}</div></div>`}
 draw();
 </script></body></html>
