@@ -1,0 +1,44 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة شغلي | مستر حمادة السيد</title>
+<style>
+@font-face{font-family:Zain;src:url(fonts/Zain-Rounded.ttf)}
+@font-face{font-family:KOM;src:url(fonts/KOMission-Black.otf)}
+@font-face{font-family:Shorooq;src:url(fonts/Shorooq-N1.ttf)}
+@font-face{font-family:AUI;font-weight:900;src:url(fonts/ArabicUIDisplay-Black.ttf)}
+@font-face{font-family:Eyen;src:url(fonts/EYEN-Ammon-Bold.ttf)}
+:root{--navy:#0f1f3d;--gold:#d4a73a;--bg:#f4f1ea}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--navy);font-family:Zain,'Noto Sans Arabic',sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 20px;border-bottom:4px solid var(--gold)}
+h1{margin:0;font-family:KOM,Zain,sans-serif;font-size:26px}header small{color:var(--gold);font-size:14px}
+.top{position:sticky;top:0;background:var(--bg);padding:12px 20px;z-index:5;box-shadow:0 2px 6px #0001}
+#q{width:100%;padding:12px 16px;border:1px solid #cfc7b0;border-radius:24px;font:inherit;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 0}
+.chip{white-space:nowrap;padding:8px 16px;border-radius:20px;background:#fff;border:1px solid #d9d2c0;font:inherit;cursor:pointer;color:var(--navy)}
+.chip.on{background:var(--navy);color:#fff}
+main{padding:0 20px 40px;max-width:1100px;margin:auto}
+h2{font-family:Shorooq,Zain,sans-serif;font-size:21px;margin:22px 0 6px}h2 em{font-style:normal;font-size:13px;background:var(--gold);border-radius:10px;padding:1px 10px;margin-right:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 6px #0001;border-top:5px solid var(--c)}
+.t{font-weight:700;font-size:16px}.m{font-size:12px;color:#667;margin-top:2px}
+.btns{display:flex;gap:6px;margin-top:10px}.btn{flex:1;text-align:center;font-size:13px;padding:8px;border-radius:8px;background:var(--c);color:#fff;text-decoration:none;font-family:Eyen,Zain,sans-serif;border:0;cursor:pointer}
+.btn.o{background:#fff;color:var(--navy);border:1px solid #cfc7b0}
+.empty{padding:30px;text-align:center;color:#778}
+</style></head><body>
+<header><h1>لوحة شغلي</h1><small>مستر حمادة السيد • هنبسطها ليك</small></header>
+<div class="top"><input id="q" placeholder="ابحث عن أي حاجة…"><div class="chips" id="chips"></div></div>
+<main id="out"></main>
+<script src="items.js"></script>
+<script>
+const T={all:["الكل","#0f1f3d"],handouts:["ملازم وملفات","#7a4fd0"],videos:["فيديوهات","#e0752b"],apps:["تطبيقات ومواقع","#2a6fdb"],posts:["بوستات وإعلانات","#1f9d6b"],designs:["تصميمات وشعار","#c9a227"]};
+let cur="all";const $=id=>document.getElementById(id);
+$("chips").innerHTML=Object.entries(T).map(([k,v])=>`<button class="chip" data-k="${k}">${v[0]}</button>`).join("");
+$("chips").onclick=e=>{if(e.target.dataset.k){cur=e.target.dataset.k;draw()}};$("q").oninput=draw;
+function wk(d){const x=new Date(d),n=new Date(),a=Math.floor((n-x)/864e5);return a<=6?"هذا الأسبوع":a<=13?"الأسبوع اللي فات":"قبل كده"}
+function draw(){document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.k===cur));
+const q=$("q").value.trim();let L=ITEMS.filter(i=>(cur=="all"||i.type==cur)&&(!q||(i.title+(i.note||"")).includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
+const g={};L.forEach(i=>(g[wk(i.date)]=g[wk(i.date)]||[]).push(i));
+$("out").innerHTML=L.length?Object.entries(g).map(([w,a])=>`<h2>${w}<em>${a.length}</em></h2><div class="grid">${a.map(card).join("")}</div>`).join(""):'<div class="empty">مفيش نتايج</div>'}
+function card(i){const c=T[i.type][1],h=i.url||("files/"+i.file),open=i.type=="apps"?"فتح":(i.type=="videos"?"تشغيل":"فتح");
+return `<div class="card" style="--c:${c}"><div class="t">${i.title.replace(/(\d+-\d+)/g,'<bdi dir="ltr">$1</bdi>')}</div><div class="m">${T[i.type][0]} • ${i.date}${i.note?" • "+i.note:""}</div><div class="btns"><a class="btn" href="${h}" target="_blank">${open}</a>${i.file?`<a class="btn o" href="${h}" download>تحميل</a>`:`<button class="btn o" onclick="navigator.clipboard.writeText('${h}');this.textContent='اتنسخ'">نسخ الرابط</button>`}</div></div>`}
+draw();
+</script></body></html>
